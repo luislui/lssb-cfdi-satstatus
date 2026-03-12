@@ -2,7 +2,7 @@
 
 Versión: **1.0.0**
 
-Backend en Go que actúa como proxy entre el frontend (lss-cfdi-reader) y el servicio SOAP de consulta de estado CFDI del SAT. Expone una API REST/JSON y traduce las peticiones a SOAP, evitando CORS.
+Backend en Go que actúa como proxy entre el frontend (lss-cfdi-reader) y el servicio SOAP de consulta de estado CFDI del SAT. Expone una API REST/JSON y traduce las peticiones a SOAP, evitando problemas con CORS.
 
 ## Rutas
 
@@ -67,6 +67,30 @@ curl -X POST http://localhost:8080/api/v1/sat/cfdi/status \
   -H "Content-Type: application/json" \
   -d '{"rfc_emisor":"ABC123","rfc_receptor":"XYZ789","total":"1000.00","uuid":"abc-def-uuid"}'
 ```
+
+## Servicio systemd
+
+En `deploy/` hay un archivo de unidad systemd para ejecutar el backend como servicio.
+
+1. Instalar el binario y la configuración, por ejemplo en `/opt/lssb-cfdi-satstatus/`:
+   - `lssb-cfdi-satstatus` (binario)
+   - `config.yaml`
+   - Opcional: archivo `env` con variables de entorno (`PORT`, `HOST`, etc.)
+
+2. Crear usuario y grupo si no existen:
+   ```bash
+   sudo useradd -r -s /bin/false lssb
+   ```
+
+3. Copiar el unit e iniciar:
+   ```bash
+   sudo cp deploy/lssb-cfdi-satstatus.service /etc/systemd/system/
+   sudo systemctl daemon-reload
+   sudo systemctl enable lssb-cfdi-satstatus
+   sudo systemctl start lssb-cfdi-satstatus
+   ```
+
+Ajusta en el `.service` las rutas (`WorkingDirectory`, `ExecStart`) y el usuario (`User`, `Group`) si usas otra ubicación.
 
 ## Requisitos
 

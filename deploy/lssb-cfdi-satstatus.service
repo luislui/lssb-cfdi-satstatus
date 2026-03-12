@@ -1,0 +1,23 @@
+[Unit]
+Description=lssb-cfdi-satstatus - Proxy REST/JSON para consulta estado CFDI SAT
+Documentation=https://github.com/loeramsoft/lssb-cfdi-satstatus
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lssb
+Group=lssb
+WorkingDirectory=/opt/lssb-cfdi-satstatus
+ExecStart=/opt/lssb-cfdi-satstatus/lssb-cfdi-satstatus
+Restart=on-failure
+RestartSec=5s
+
+EnvironmentFile=-/opt/lssb-cfdi-satstatus/env
+# CONFIG_PATH=/opt/lssb-cfdi-satstatus
+
+# Límites
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
