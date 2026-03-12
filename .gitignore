@@ -1,0 +1,29 @@
+# Binario
+/lssb-cfdi-satstatus
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+/coverage.out
+/vendor/
+
+# Logs (salida del servicio)
+/logs/
+
+# Config local (opcional: descomenta si no quieres versionar config con datos propios)
+# config.yaml
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+# Configuración de ejemplo para lssb-cfdi-satstatus.
+# Copiar a config.yaml y ajustar. Las variables de entorno sobrescriben estos valores.
+
+server:
+  host: "127.0.0.1"  # 0.0.0.0 = todas las interfaces; 127.0.0.1 = solo localhost
+  port: 8080
+
+sat:
+  url: https://consultaqr.facturaelectronica.sat.gob.mx/ConsultaCFDIService.svc
+  timeout: 15  # segundos
+
+cors:
+  origins:
+    - http://localhost:3000
+    - https://app.loeramsoft.com
+
+log:
+  file: logs/lssb-cfdi-satstatus.log
+  max_size_mb: 100
+  max_backups: 3
+  max_age_days: 28
